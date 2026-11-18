@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://changrp1tbrmv"]
+
+[ext_resource type="MeshLibrary" uid="uid://dyexfmkjhjj68" path="res://assets/mesh_libs/walls-tiles.meshlib" id="1_43ixu"]
+[ext_resource type="Script" uid="uid://bop2v1qsc1iyb" path="res://scenes/rooms/base_room.gd" id="1_oxyh5"]
+[ext_resource type="MeshLibrary" uid="uid://cc8qx7by7mov7" path="res://assets/mesh_libs/celilings-tiles.meshlib" id="2_4x8xk"]
+
+[node name="BaseRoom" type="Node3D" unique_id=1125089724]
+script = ExtResource("1_oxyh5")
+
+[node name="Floors" type="GridMap" parent="." unique_id=1665080328]
+unique_name_in_owner = true
+mesh_library = ExtResource("1_43ixu")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+
+[node name="Ceilings" type="GridMap" parent="." unique_id=1602430549]
+unique_name_in_owner = true
+mesh_library = ExtResource("2_4x8xk")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false

@@ -1,0 +1,50 @@
+class_name EquipmentComponent
+extends Node3D
+
+const EQUIPED_ITEM_PREFAB := preload("res://scenes/equipment/equiped_item.tscn")
+const THROWN_ITEM_PREFAB := preload("res://scenes/equipment/thrown_item.tscn")
+
+@export var is_always_in_front: bool
+@export var weapon_data: WeaponData
+@export var weapon_placeholder: Node3D
+@export var weapon_spawn_position: Node3D
+
+func _ready() -> void:
+	if weapon_data != null:
+		equip_weapon(weapon_data)
+
+func equip_weapon(data: WeaponData, pickup_transform: Transform3D = Transform3D.IDENTITY) -> void:
+	weapon_data = data.duplicate()
+	var weapon := EQUIPED_ITEM_PREFAB.instantiate() as EquipedItem
+	weapon.weapon_data = weapon_data
+	weapon.is_always_in_front = is_always_in_front
+	weapon_placeholder.add_child(weapon)
+	if pickup_transform != Transform3D.IDENTITY:
+		weapon.global_transform = pickup_transform
+		animate_to_hand(weapon)
+
+
+func animate_to_hand(equiped_item: Node3D) -> void:
+	var tween := equiped_item.create_tween()  
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(equiped_item, "position", Vector3.ZERO, 0.4)
+	tween.parallel().tween_property(equiped_item, "rotation", Vector3.ZERO, 0.2)
+
+
+func has_weapon() -> bool:
+	return weapon_data != null and weapon_placeholder.get_child_count() > 0
+
+
+func throw_weapon(is_being_dropped: bool = false) -> void:
+	if has_weapon():
+		var thrown_item := THROWN_ITEM_PREFAB.instantiate()
+		thrown_item.weapon_data = weapon_data
+		thrown_item.is_being_dropped = is_being_dropped
+		var spawn_transform := weapon_placeholder.global_transform
+		if not is_being_dropped:
+			spawn_transform = weapon_spawn_position.global_transform
+		thrown_item.global_transform = spawn_transform
+		GameState.current_level.add_child(thrown_item)
+		weapon_data = null
+		weapon_placeholder.get_child(0).queue_free()

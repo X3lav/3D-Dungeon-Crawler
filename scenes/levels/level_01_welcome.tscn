@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cfceuc3dl88o6"]
+
+[ext_resource type="PackedScene" uid="uid://nnlvcwxe13aa" path="res://scenes/levels/base_level.tscn" id="1_0mf82"]
+[ext_resource type="PackedScene" uid="uid://bepgijtpk4dhg" path="res://scenes/rooms/entrance.tscn" id="2_iemd2"]
+[ext_resource type="PackedScene" uid="uid://bbscyvj85pc6" path="res://scenes/rooms/foyer.tscn" id="3_xicp7"]
+[ext_resource type="PackedScene" uid="uid://b2p4jrikfhh34" path="res://scenes/equipment/pickable_item.tscn" id="4_iemd2"]
+[ext_resource type="Resource" uid="uid://dwt3hww02u1so" path="res://data/weapons/shortsword.tres" id="5_h8tnv"]
+[ext_resource type="PackedScene" uid="uid://bwo2gnnqpxlcb" path="res://scenes/characters/enemies/goblin_green.tscn" id="6_h8tnv"]
+
+[node name="Level-01-Welcome" unique_id=756645323 instance=ExtResource("1_0mf82")]
+
+[node name="Entrance" parent="Rooms" parent_id_path=PackedInt32Array(1806602957) index="0" unique_id=1125089724 instance=ExtResource("2_iemd2")]
+
+[node name="Foyer" parent="Rooms" parent_id_path=PackedInt32Array(1806602957) index="1" unique_id=1165354718 instance=ExtResource("3_xicp7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17)
+
+[node name="PlayerSpawn" parent="." index="1" unique_id=546054087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="Floors" parent="Hallways" parent_id_path=PackedInt32Array(406194360) index="0" unique_id=1070141911]
+data = {
+"cells": PackedInt32Array(65535, 65532, 6, 0, 65532, 655366)
+}
+
+[node name="PickableItem" parent="." index="3" unique_id=976213667 instance=ExtResource("4_iemd2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6801615, 0.23095334, -14.306562)
+weapon_data = ExtResource("5_h8tnv")
+
+[node name="GoblinGreen" parent="." index="4" unique_id=968253751 instance=ExtResource("6_h8tnv")]
+transform = Transform3D(-0.994399, 0, 0.105691224, 0, 1, 0, -0.105691224, 0, -0.994399, 4.412304, 0, -22)

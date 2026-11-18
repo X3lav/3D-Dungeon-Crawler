@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bepgijtpk4dhg"]
+
+[ext_resource type="PackedScene" uid="uid://changrp1tbrmv" path="res://scenes/rooms/base_room.tscn" id="1_he615"]
+
+[node name="Entrance" unique_id=1125089724 instance=ExtResource("1_he615")]
+
+[node name="Floors" parent="." index="0" unique_id=1665080328]
+data = {
+"cells": PackedInt32Array(0, 1, 0, 0, 0, 0, 0, 65535, 0, 0, 65534, 0, 65535, 1, 0, 65535, 0, 0, 65535, 65535, 0, 65535, 65534, 0, 65534, 1, 6, 65534, 0, 6, 65534, 65535, 6, 65534, 65534, 6, 1, 1, 655366, 1, 0, 655366, 1, 65535, 655366, 1, 65534, 655366, 65535, 2, 1048582, 0, 2, 1048582, 1, 2, 1048580, 65534, 2, 4, 65534, 65533, 1441796, 1, 65533, 655364, 0, 65533, 655365, 65535, 65533, 1441797)
+}

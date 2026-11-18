@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://nnlvcwxe13aa"]
+
+[ext_resource type="Script" uid="uid://drqo7bx6gwf75" path="res://scenes/levels/base_level.gd" id="1_md458"]
+[ext_resource type="MeshLibrary" uid="uid://dyexfmkjhjj68" path="res://assets/mesh_libs/walls-tiles.meshlib" id="2_uk53i"]
+
+[node name="BaseLevel" type="Node3D" unique_id=756645323]
+script = ExtResource("1_md458")
+
+[node name="Rooms" type="Node3D" parent="." unique_id=1806602957]
+
+[node name="PlayerSpawn" type="Node3D" parent="." unique_id=546054087]
+unique_name_in_owner = true
+
+[node name="Hallways" type="Node3D" parent="." unique_id=406194360]
+
+[node name="Floors" type="GridMap" parent="Hallways" unique_id=1070141911]
+mesh_library = ExtResource("2_uk53i")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+collision_mask = 0

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cvclcbyxkaee3"]
+
+[ext_resource type="Script" uid="uid://bqwu7aiaubyj6" path="res://scenes/characters/player/player.gd" id="1_7uws0"]
+[ext_resource type="PackedScene" uid="uid://mkb0jh37gikx" path="res://assets/meshes/characters/character.glb" id="2_t61fv"]
+[ext_resource type="PackedScene" uid="uid://bwfmsaefog0uh" path="res://scenes/characters/component/equipment_component.tscn" id="3_686vu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0eb53"]
+margin = 0.3
+height = 1.7
+
+[node name="Player" type="CharacterBody3D" unique_id=1862585771]
+collision_layer = 2
+script = ExtResource("1_7uws0")
+acceleration = 30.0
+jump_force = 12.0
+gravity = 0.98
+mouse_sensitivity = 0.002
+walk_speed = 3.0
+run_speed = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1538776398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_0eb53")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1046813747]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.44944394)
+current = true
+near = 0.001
+
+[node name="SelectRayCast" type="RayCast3D" parent="Camera3D" unique_id=90158195]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2)
+collision_mask = 8
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="character" parent="." unique_id=519981541 instance=ExtResource("2_t61fv")]
+
+[node name="Skeleton3D" parent="character/Armature" parent_id_path=PackedInt32Array(519981541, 1782367597) index="0" unique_id=1949818443]
+bones/0/position = Vector3(0, 0.72060907, -0.028632957)
+bones/0/rotation = Quaternion(0.04351137, 1.190964e-07, 5.18696e-09, 0.99905294)
+bones/3/rotation = Quaternion(-0.35792637, -0.2877738, 0.735057, 0.49876472)
+bones/4/rotation = Quaternion(-0.48408368, 0.043744467, -0.12903231, 0.86434954)
+bones/6/rotation = Quaternion(0.21536872, -0.10963348, 0.8580732, -0.45310846)
+bones/7/rotation = Quaternion(-0.49535793, -0.12369744, -0.0785632, 0.8562403)
+bones/7/scale = Vector3(1, 0.9999999, 0.99999994)
+bones/9/rotation = Quaternion(0.009959231, -0.11755132, 0.9862548, 0.11568911)
+bones/10/rotation = Quaternion(0.3489177, 0.0015959536, 0.042832434, 0.9361727)
+bones/12/rotation = Quaternion(-0.009959257, -0.11755091, 0.9862548, -0.11568918)
+bones/13/rotation = Quaternion(0.34891713, -0.0015959382, -0.042832352, 0.9361729)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="character/Armature/Skeleton3D" index="1" unique_id=701287635]
+transform = Transform3D(-0.34820613, -0.9327363, 0.09356925, -0.82276046, 0.2562548, -0.5073448, 0.4492415, -0.25364548, -0.85664773, 0.49562573, 1.0135953, -0.35454595)
+bone_name = "Hand.R"
+bone_idx = 8
+
+[node name="WeaponPlaceHolder" type="Node3D" parent="character/Armature/Skeleton3D/BoneAttachment3D" unique_id=576599071]
+unique_name_in_owner = true
+transform = Transform3D(-0.27499625, 0.34523246, 0.8973243, 0.32273346, 0.9123014, -0.25208881, -0.90565926, 0.22027333, -0.36229774, 0.026626945, -0.015033841, -0.050774425)
+
+[node name="AnimationPlayer" parent="character" index="1" unique_id=1634609867]
+autoplay = &"idle"
+
+[node name="EquipmentComponent" parent="." unique_id=93501751 node_paths=PackedStringArray("weapon_placeholder", "weapon_spawn_position") instance=ExtResource("3_686vu")]
+unique_name_in_owner = true
+is_always_in_front = true
+weapon_placeholder = NodePath("../character/Armature/Skeleton3D/BoneAttachment3D/WeaponPlaceHolder")
+weapon_spawn_position = NodePath("../WeaponSpawnPosition")
+
+[node name="WeaponSpawnPosition" type="Node3D" parent="." unique_id=766028068]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.25, 1.35, -0.5)
+
+[editable path="character"]

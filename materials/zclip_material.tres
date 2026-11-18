@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dc6u0pmn3h13y"]
+
+[ext_resource type="Texture2D" uid="uid://11t7ee6bi6hh" path="res://assets/textures/gear.png" id="1_ftvap"]
+
+[resource]
+albedo_texture = ExtResource("1_ftvap")
+texture_filter = 0
+use_z_clip_scale = true
+z_clip_scale = 0.5

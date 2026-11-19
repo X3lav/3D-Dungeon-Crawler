@@ -117,11 +117,11 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_ufwpa")
 
 [node name="Physical Bone Head" type="PhysicalBone3D" parent="character/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1649708095]
-transform = Transform3D(-0.9753725, 0.22056435, 7.785914e-07, -0.21972926, -0.9716791, -0.08694133, -0.019175403, -0.08480034, 0.99621344, -1.6717759e-07, 1.3872417, -0.15333116)
+transform = Transform3D(-0.9753725, 0.22056435, 7.7986306e-07, -0.21972926, -0.9716791, -0.08694133, -0.019175403, -0.08480034, 0.99621344, -1.6717759e-07, 1.3872417, -0.15333116)
 collision_layer = 0
 joint_type = 2
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02033503, -0.089924805, 0.1821832)
-body_offset = Transform3D(-0.9753725, 0.22056442, 5.5501425e-07, -0.20835488, -0.9213788, -0.32809994, -0.072366655, -0.32001966, 0.944643, -1.1893422e-07, -0.027317405, -0.20234737)
+body_offset = Transform3D(-0.9753725, 0.22056442, 5.544691e-07, -0.20835488, -0.9213788, -0.32809994, -0.072366655, -0.32001966, 0.944643, -1.1893422e-07, -0.027317405, -0.20234737)
 mass = 4.0
 bone_name = "Head"
 joint_constraints/swing_span = 39.999985
@@ -154,11 +154,11 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_krn8g")
 
 [node name="Physical Bone LowerArm_L" type="PhysicalBone3D" parent="character/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1646399378]
-transform = Transform3D(-0.2725951, 0.4253107, -0.8630196, 0.79178375, 0.6087588, 0.04991225, 0.546599, -0.66971904, -0.5026987, 0.42516112, 0.41961807, -0.13295329)
+transform = Transform3D(-0.2725951, 0.4253107, -0.8630196, 0.79178375, 0.6087588, 0.04991225, 0.546599, -0.66971904, -0.5026987, 0.42620063, 0.410887, -0.13337168)
 collision_layer = 0
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8229749, 0.17894436, 0.86250323)
-body_offset = Transform3D(0.868318, 0.48083365, 0.1217469, -0.49445692, 0.8585172, 0.13587004, -0.039190948, -0.17817694, 0.9832174, -0.9056535, 0.13611047, -0.78389126)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8304001, 0.18353717, 0.8636259)
+body_offset = Transform3D(0.868318, 0.48083365, 0.1217469, -0.49445692, 0.8585172, 0.13587004, -0.039190948, -0.17817694, 0.9832174, -0.914446, 0.13568638, -0.7838857)
 mass = 2.0
 bone_name = "LowerArm.L"
 joint_constraints/angular_limit_enabled = true

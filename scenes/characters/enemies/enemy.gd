@@ -4,19 +4,27 @@ extends CharacterBody3D
 const DURATION_RAGDOLL_SIMULATION := 3.0
 
 @onready var animation_player: AnimationPlayer = $character/AnimationPlayer
-
 @onready var physical_bone_torso: PhysicalBone3D = %"Physical Bone Torso"
 @onready var collision_shape: CollisionShape3D = %CollisionShape
 @onready var skeleton_simulator: PhysicalBoneSimulator3D = %PhysicalBoneSimulator3D
 @onready var equipment: EquipmentComponent = %EquipmentComponent
+@onready var player_detection_area: Area3D = %PlayerDetectionArea
+@onready var weapon_reach_raycast: RayCast3D = %WeaponReachRaycast
+@onready var health: HealthComponent = %HealthComponent
 
-enum State {MOVING, IMPALING, DYING, DEAD}
+@export var player: Player
+@export var duration_between_attacks: int
+var time_since_last_attack: int
+
+enum State {MOVING, IMPALING, DYING, DEAD, SLASHING, HURT}
 
 var state: State
 var state_node: EnemyState
 
 func _ready() -> void:
+	player_detection_area.body_entered.connect(on_player_detected)
 	switch_state(State.MOVING)
+
 
 func switch_state(new_state: State, data: EnemyStateData = EnemyStateData.new()) -> void:
 	if state_node != null:
@@ -26,6 +34,8 @@ func switch_state(new_state: State, data: EnemyStateData = EnemyStateData.new())
 		State.DYING: EnemyStateDying,
 		State.MOVING: EnemyStateMoving,
 		State.IMPALING: EnemyStateImpaling,
+		State.SLASHING: EnemyStateSlashing,
+		State.HURT: EnemyStateHurt,
 	}
 	state_node = state_map[new_state].new(self, data)
 	state_node.transition_requested.connect(switch_state)
@@ -36,3 +46,22 @@ func switch_state(new_state: State, data: EnemyStateData = EnemyStateData.new())
 func impale(thrown_item: ThrownItem, item_basis: Basis) -> void:
 	var state_data := EnemyStateData.new().set_thrown_item(thrown_item).set_thrown_item_basis(item_basis)
 	switch_state(State.IMPALING, state_data)
+
+
+func has_registered_player() -> bool:
+	return player != null and is_instance_valid(player)
+
+
+func is_player_within_reach() -> bool:
+	if has_registered_player() and equipment.has_weapon():
+		return weapon_reach_raycast.is_colliding()
+	return false
+
+
+func try_receive_hit(damage: int) -> void:
+	switch_state(State.HURT, EnemyStateData.new().set_damage(damage))
+
+
+func on_player_detected(body: Player) -> void:
+	player = body
+	print("Player Detected")

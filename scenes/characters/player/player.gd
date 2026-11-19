@@ -15,6 +15,8 @@ const MAX_ANGLE_LOOK_DOWN := deg_to_rad(-70)
 @onready var animation_player: AnimationPlayer = $character/AnimationPlayer
 @onready var equipment: EquipmentComponent = %EquipmentComponent
 @onready var select_raycast: RayCast3D = %SelectRayCast
+@onready var weapon_reach_raycast: RayCast3D = %WeaponReachRaycast
+@onready var health: HealthComponent = %HealthComponent
 
 enum State {MOVING, PICKING_UP, THROWING, SLASHING}
 
@@ -98,8 +100,6 @@ func check_for_selection() -> void:
 		current_pickable_focused_item = target_node
 		if current_pickable_focused_item is PickableItem:
 			current_pickable_focused_item.highlight()
-			
-			
 
 
 func can_pickup_object() -> bool:

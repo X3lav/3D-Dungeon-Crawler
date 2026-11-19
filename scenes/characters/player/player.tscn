@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqwu7aiaubyj6" path="res://scenes/characters/player/player.gd" id="1_7uws0"]
 [ext_resource type="PackedScene" uid="uid://mkb0jh37gikx" path="res://assets/meshes/characters/character.glb" id="2_t61fv"]
 [ext_resource type="PackedScene" uid="uid://bwfmsaefog0uh" path="res://scenes/characters/component/equipment_component.tscn" id="3_686vu"]
+[ext_resource type="PackedScene" uid="uid://t2aab0t3x4yt" path="res://scenes/characters/component/health_component.tscn" id="4_hss88"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0eb53"]
 margin = 0.3
@@ -37,7 +38,7 @@ collide_with_bodies = false
 
 [node name="character" parent="." unique_id=519981541 instance=ExtResource("2_t61fv")]
 
-[node name="Skeleton3D" parent="character/Armature" parent_id_path=PackedInt32Array(519981541, 1782367597) index="0" unique_id=1949818443]
+[node name="Skeleton3D" parent="character/Armature" parent_id_path=PackedInt32Array(519981541, 1652206402) index="0" unique_id=1752682349]
 bones/0/position = Vector3(0, 0.72060907, -0.028632957)
 bones/0/rotation = Quaternion(0.04351137, 1.190964e-07, 5.18696e-09, 0.99905294)
 bones/3/rotation = Quaternion(-0.35792637, -0.2877738, 0.735057, 0.49876472)
@@ -59,16 +60,28 @@ bone_idx = 8
 unique_name_in_owner = true
 transform = Transform3D(-0.27499625, 0.34523246, 0.8973243, 0.32273346, 0.9123014, -0.25208881, -0.90565926, 0.22027333, -0.36229774, 0.026626945, -0.015033841, -0.050774425)
 
-[node name="AnimationPlayer" parent="character" index="1" unique_id=1634609867]
+[node name="AnimationPlayer" parent="character" index="1" unique_id=359523556]
 autoplay = &"idle"
 
-[node name="EquipmentComponent" parent="." unique_id=93501751 node_paths=PackedStringArray("weapon_placeholder", "weapon_spawn_position") instance=ExtResource("3_686vu")]
+[node name="EquipmentComponent" parent="." unique_id=93501751 node_paths=PackedStringArray("weapon_placeholder", "weapon_spawn_position", "weapon_reach_raycast") instance=ExtResource("3_686vu")]
 unique_name_in_owner = true
 is_always_in_front = true
 weapon_placeholder = NodePath("../character/Armature/Skeleton3D/BoneAttachment3D/WeaponPlaceHolder")
 weapon_spawn_position = NodePath("../WeaponSpawnPosition")
+weapon_reach_raycast = NodePath("../WeaponReachRaycast")
 
 [node name="WeaponSpawnPosition" type="Node3D" parent="." unique_id=766028068]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.25, 1.35, -0.5)
+
+[node name="WeaponReachRaycast" type="RayCast3D" parent="." unique_id=935543182]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+target_position = Vector3(0, 0, -2)
+collision_mask = 4
+
+[node name="HealthComponent" parent="." unique_id=1873971978 instance=ExtResource("4_hss88")]
+unique_name_in_owner = true
+max_life = 30
+current_life = 30
 
 [editable path="character"]
